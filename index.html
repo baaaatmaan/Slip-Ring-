@@ -117,6 +117,13 @@
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height)
 
+            ctx.strokeStyle = '#222'
+            for (let x=0; x< canvas.width; x+= 40){
+                for (let y=0; y < canvas.height; y+= 40){
+                    ctx.strokeRect(x, y, 40, 40)
+                }
+            }
+
             // draw players
             ctx.fillStyle = p1.col
             ctx.fillRect(p1.x, p1.y, p1.w, p1.h)
