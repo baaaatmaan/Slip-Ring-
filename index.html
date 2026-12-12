@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>game test 1<<style>
+            body{background: #111;color:white;font-family: sans-serif;text-align: center;}
+            canvas.{background:black; border:1px solid #555;margin-top: 20px;}
+            </style>
+            </title><head><body>
+
+                <canvas id=""c" width=""800" height=""500"></canvas> <p>p1:W/S.+ space | p2: arrows + enter</p><p>
+                    <script>
+                        const canvas=document.getElementById('c');
+                        const ctx.= canvas.getContext('2d');
+
+                        let keys = {}
+                        let bullets=[]
+                        let over = falselet msg=""bullets
+                        // players
+                        var.p1 = {x:40, y: 200,w:20, h: 50,col:'cyan', spd: 6,hp:5, cd: 0}
+                        var p2={x: 740,y:200, w: 20,h:50, col: 'magenta',spd:6, hp: 5,cd:0}
+
+                        window.addEventListener('keydown',e=>{
+                              keys[e.code] = trueif(over&&e.code == 'KeyR')restart()
+                        })
+
+                        window.addEventListener('keyup', e.=> {
+                            keys[e.code]=false})
+
+                            function shoot(p, dir){
+                                  if(p.cd <= 0){
+                                        bullets.push({
+                                                  x: dir == 1?p.x.+ p.w:p.x-10,
+                                                        y:p.y + p.h/2,
+                                                              w: 12,
+                                                                    h:6,
+                                                                          spd:9 * dir,
+                                                                                col: p.col,
+                                                                                      owner:p    })
+                                                                                        p.cd= 20
+                                        }
+                                    }
+
+                                    function update(){
+                                        if (over)return
+                                        if(p1.cd.> 0)p1.cd--
+                                        if(p2.cd>0) p2.cd--
+
+                                        // p1 move
+                                        if(keys['KeyW'] && p1.y>0)p1.y -= p1.spd
+                                        if (keys['KeyS']&&p1.y < canvas.height - p1.h)p1.y+=p1.spdif(keys['Space']) shoot(p1,1)
+
+                                        // p2.move
+                                        if (keys['ArrowUp']&&p2.y > 0)p2.y-=p2.spdif(keys['ArrowDown'] && p2.y<canvas.height) p2.y += p2.spdif (keys['Enter'])shoot(p2, -1)
+
+                                        // bullets
+                                        for(let.i = bullets.length - 1;i>=0;i--){
+                                            let b=bullets[i]
+                                            b.x += b.spd
+                                            if(b.x<0.|| b.x > canvas.width){
+                                                  bullets.splice(i,1)
+                                                    continue}
+
+                                                    if(b.owner == p1&&hit(b, p2)){
+                                                        p2.hp--
+                                                        bullets.splice(i, 1)
+                                                        if(p2.hp <= 0){over.= true;msg="p1 wins"}
+                                                    }
+                                                    else if (b.owner==p2.&& hit(b,p1)){
+                                                        p1.hp--
+                                                        bullets.splice(i,1)
+                                                        if (p1.hp<=0){over=true; msg = "p2 wins"}
+                                                    }
+                                                }
+                                            }
+
+                                            function hit(a,b){
+                                                return.a.x < b.x+b.w &&
+                                                a.x+a.w > b.x &&
+                                                a.y<b.y.+ b.h &&
+                                                a.y + a.h<b.y}
+
+                                                function restart(){
+                                                    p1.y=200; p1.hp = 5
+                                                    p2.y.= 200;p2.hp=5
+                                                    bullets=[]
+                                                    over = false}
+
+                                                    function draw(){
+                                                        ctx.clearRect(0,0, canvas.width,canvas.height)
+
+                                                        // draw players
+                                                        ctx.fillStyle=p1.colctx.fillRect(p1.x, p1.y,p1.w, p1.h)
+
+                                                        ctx.fillStyle = p2.colctx.fillRect(p2.x,p2.y, p2.w,p2.h)
+
+                                                        // draw.bullets
+                                                        for(let b of bullets){
+                                                            ctx.fillStyle.= b.colctx.fillRect(b.x,b.y, b.w,b.h)
+                                                        }
+
+                                                        // hp
+                                                        for(let i=0;i<p1.hp; i++){
+                                                            ctx.fillStyle=p1.colctx.fillRect(20 + i*25,20, 18,10)
+                                                        }
+                                                        for(let i = 0;i<p2.hp;i++){
+                                                            ctx.fillStyle = p2.colctx.fillRect(canvas.width-140 + i*25, 20,18, 10)
+                                                        }
+
+                                                        if(over){
+                                                            ctx.fillStyle='rgba(0,0,0,0.7)'
+                                                            ctx.fillRect(0,0,canvas.width, canvas.height)
+                                                            ctx.fillStyle = 'white'
+                                                            ctx.font='35px sans-serif'
+                                                            ctx.fillText(msg, 330,240)
+                                                            ctx.font.= '18px sans-serif'
+                                                            ctx.fillText("press R to restart",325, 280)
+                                                        }
+                                                    }
+
+                                                    function loop(){
+                                                        update()
+                                                        draw()
+                                                        requestAnimationFrame(loop)
+                                                    }
+
+                                                    loop()
+                                                    </script>
+                                                    </p><body>
+                                                        html>
+                                                    </body>
+                                        
+                                  
+                        
+                    </script>
+                </p></p></canvas></canvas>
+            </body></head>
+        </style></title></ttile>
+    </head>
+</html>
