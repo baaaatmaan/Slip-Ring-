@@ -1,18 +1,19 @@
 # Slip-Ring-
- Local multiplayer shooter created using HTML, CSS, and JavaScript. Two players use the same keyboard to shoot at each other on an 800 x 500 canvas until one runs out of health points.
-
- Open the game in a browser. And just paly it.
-
- Actions                 Players 1                 Player 2 
-Move up                    W                        ↑  ( Arrow up )
-Move down                  S                         ↓  ( Arrow down )
-Shoot                    Space                      Enter 
-Restart                       R ( after the win )
+I have created a small shooter for two players using HTML, CSS, and JavaScript. Take a friend, play the game in your web browser and use a common keyboard. The playing area is 800 × 500 and the one who scores five hits first wins.
 
 
-- At the start of the game, each player has **5 HP** (indicated by colored bars in the top corners).
-- The movement of players is vertical; each one remains on their respective sides of the screen.
-- Firing launches a bullet horizontally across the arena. If the bullet touches the opponent, 1 HP is deducted, and the bullet vanishes.
-- Shots have a brief cooldown period (20 frames, roughly a third of a second at 60 FPS). This prevents the player from firing continuously.
-- Any bullet that exits the screen is destroyed. There is no bullet-to-bullet collision, and it’s impossible to shoot yourself.
-- The player whose HP drops to 0 loses the game. The overlay displays either “p1 wins” or “p2 wins”. Hit the `R` key to restart the game.
+Controls Action   Player 1    Player 2
+Move up              W           ↑
+Move down            S           ↓
+Shoot              Space       Enter
+Restart             R            R
+
+
+
+ Game mechanics
+ - Both of you begin with 5 HP. The colored barse tpcorners will indicate how many HPs you have left.
+ - You can only movally and will stay on your sides.
+ - The bullets will fly horizontally across the screen. In case if one hits the opponent, he/she loses 1 HP and the bullet is destroyed.
+ - There is 20 frames cooldown for shooting (approximately ⅓ of a second at 60 FPS).
+ - Missed shots are destroyed after leaving the screen. The bullets go through each other and you cannot shoot yourself.
+ - In case if anyone reaches 0 HP, the game displays "p1 wins" or "p2 wins". Press R to rstart the game.
